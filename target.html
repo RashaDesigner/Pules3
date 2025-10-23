@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title data-i18n="title">Pulse — خدمات طبية من أجلك</title>
+
+  <!-- خط عربي لطيف -->
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --ink:#0f172a;
+      --muted:#475569;
+      --blue1:#cfe0f6;
+      --blue2:#9fbcea;
+      --blue3:#8fb1e6;
+      --card:#b9cdef;
+      --radius:16px;
+      --shadow:0 10px 25px rgba(15,23,42,.08);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:"Cairo", system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Noto Sans Arabic", sans-serif;
+      color:var(--ink);
+      background:#fff;
+    }
+
+    /* رأس الصفحة */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 25px 60px;
+    }
+
+    /* زر اختيار اللغة */
+    .lang-dropdown { position: relative; }
+    .lang-btn {
+      background-color: transparent;
+      border: 1px solid #ccc;
+      padding: 8px 15px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-weight: 600;
+      min-width: 110px;
+    }
+    .lang-list {
+      display: none;
+      position: absolute;
+      right: 0;
+      top: 40px;
+      background-color: #fff;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      width: 140px;
+      text-align: right;
+      z-index: 10;
+    }
+    .lang-list li { padding: 10px; cursor: pointer; }
+    .lang-list li:hover { background-color: #f0f0f0; }
+    .lang-dropdown.open .lang-list { display: block; }
+
+    /* الشعار */
+    .logo { display: flex; align-items: center; gap: 8px; }
+    .logo img { width: 90px; }
+    .logo span { font-size: 18px; font-weight: 600; }
+
+    /* العنوان */
+    h1{
+      margin: 70px 28px;
+      text-align:center;
+      font-size:38px;
+      line-height:1.15;
+      font-weight:800;
+      letter-spacing:.4px;
+    }
+
+    /* شبكة البطاقات */
+    .features{
+      max-width: 860px;
+      margin: 30px auto 80px;
+      padding: 0 16px;
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+      align-items:stretch;
+      justify-items:stretch;
+      direction: rtl; /* ترتيب من اليمين لليسار */
+    }
+    .card{
+      background: linear-gradient(180deg, var(--blue2), var(--blue3));
+      color:#ffffff;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      min-height: 110px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      text-align:center;
+      padding:18px;
+      font-weight:700;
+      font-size:22px;
+      line-height:1.45;
+      transition: transform .2s ease, box-shadow .2s ease, filter .2s ease;
+      filter:saturate(.95);
+    }
+    .card:hover{
+      transform: translateY(-3px);
+      box-shadow: 0 14px 32px rgba(15,23,42,.14);
+      filter:saturate(1);
+    }
+
+    /* تجاوب */
+    @media (max-width: 900px){
+      .features{ grid-template-columns: 1fr; gap:14px }
+      h1{ font-size:32px }
+      .card{ min-height:80px; font-size:20px }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <!-- الشعار -->
+    <div class="logo">
+      <img src="image/logo.png" alt="Pulse Logo">
+    </div>
+
+    <!-- زر اللغة -->
+    <div class="lang-dropdown" id="langDropdown">
+      <button class="lang-btn" id="langBtn" aria-haspopup="true" aria-expanded="false">
+        <span data-i18n="ui.language">اللغة</span>
+      </button>
+      <ul class="lang-list" role="menu" aria-label="Language">
+        <li role="menuitem" data-lang="ar">العربية</li>
+        <li role="menuitem" data-lang="en">English</li>
+      </ul>
+    </div>
+  </header>
+
+  <h1 data-i18n="heading">خدمات طبية من أجلك</h1>
+
+  <main>
+    <section class="features" aria-label="قائمة الخدمات">
+     <a href="database.html" style="text-decoration: none;"> <div class="card" data-i18n="cards.tests">تحليل نتائج<br>التحاليل الطبية</div></a>
+      <a href="database.html" style="text-decoration: none;"><div class="card" data-i18n="cards.diet">تقديم توصيات<br>غذائية مخصصة</div></a> 
+       <a href="database.html" style="text-decoration: none;"><div class="card" data-i18n="cards.reminders">تنبيهات ومواعيد</div></a>
+    </section>
+  </main>
+
+  <script>
+    // قاموس النصوص
+    const i18n = {
+      ar: {
+        title: "Pulse — خدمات طبية من أجلك",
+        "ui.language": "اللغة",
+        heading: "خدمات طبية من أجلك",
+        cards: {
+          tests: "تحليل نتائج<br>التحاليل الطبية",
+          diet: "تقديم توصيات<br>غذائية مخصصة",
+          reminders: "تنبيهات ومواعيد"
+        }
+      },
+      en: {
+        title: "Pulse — Healthcare Services for You",
+        "ui.language": "Language",
+        heading: "Healthcare Services for You",
+        cards: {
+          tests: "Analysis of<br>Medical Test Results",
+          diet: "Personalized<br>Nutrition Recommendations",
+          reminders: "Reminders & Appointments"
+        }
+      }
+    };
+
+    // عناصر مساعدة
+    const $$ = (s) => document.querySelectorAll(s);
+    const dropdown = document.getElementById('langDropdown');
+    const langBtn = document.getElementById('langBtn');
+
+    // تطبيق اللغة
+    function applyLang(lang) {
+      const dict = i18n[lang] || i18n.ar;
+      const rtl = lang === 'ar';
+
+      // اتجاه الصفحة ووسم اللغة
+      document.documentElement.lang = lang;
+      document.documentElement.dir  = rtl ? 'rtl' : 'ltr';
+
+      // تحديث النصوص
+      $$('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        const value = key.split('.').reduce((o,k)=>o && o[k], dict);
+        if (value != null) {
+          // نحتاج innerHTML لأن بعض النصوص فيها <br>
+          if (el.tagName === 'TITLE') {
+            document.title = value;
+          } else {
+            el.innerHTML = value;
+          }
+        }
+      });
+
+      // تبديل ترتيب شبكة البطاقات حسب الاتجاه
+      document.querySelector('.features').style.direction = rtl ? 'rtl' : 'ltr';
+
+      // حفظ الاختيار
+      localStorage.setItem('lang', lang);
+
+      // إغلاق القائمة وتحديث زر العرض
+      dropdown.classList.remove('open');
+      langBtn.setAttribute('aria-expanded', 'false');
+    }
+
+    // فتح/إغلاق القائمة
+    langBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const isOpen = dropdown.classList.toggle('open');
+      langBtn.setAttribute('aria-expanded', String(isOpen));
+    });
+    document.addEventListener('click', () => dropdown.classList.remove('open'));
+
+    // الاستماع لاختيار لغة
+    $$('#langDropdown [data-lang]').forEach(li => {
+      li.addEventListener('click', (e) => {
+        e.stopPropagation();
+        applyLang(li.dataset.lang);
+      });
+    });
+
+    // لغة البداية: من التخزين أو المتصفح
+    const saved = localStorage.getItem('lang');
+    const browser = (navigator.language || '').toLowerCase().startsWith('ar') ? 'ar' : 'en';
+    applyLang(saved || browser);
+  </script>
+</body>
+</html>

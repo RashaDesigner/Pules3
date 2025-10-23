@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>تسجيل الدخول - Pulse</title>
+  <style>
+    body {
+      font-family: 'Cairo', sans-serif;
+      background-color: #fff;
+      margin: 0;
+      padding: 0;
+      direction: rtl;
+    }
+
+    /* رأس الصفحة */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 25px 60px;
+    }
+
+    /* زر اللغة */
+    .lang-dropdown {
+      position: relative;
+    }
+
+    .lang-btn {
+      background-color: transparent;
+      border: 1px solid #ccc;
+      padding: 8px 15px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    .lang-list {
+      display: none;
+      position: absolute;
+      right: 0;
+      top: 40px;
+      background-color: white;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      width: 120px;
+      text-align: right;
+    }
+
+    .lang-list li {
+      padding: 10px;
+      cursor: pointer;
+    }
+
+    .lang-list li:hover {
+      background-color: #f0f0f0;
+    }
+
+    .lang-dropdown:hover .lang-list {
+      display: block;
+    }
+
+    /* الشعار */
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .logo img {
+      width: 90px;
+      
+    }
+
+    .logo span {
+      font-size: 18px;
+      font-weight: 600;
+    }
+
+    /* المحتوى الرئيسي */
+    main {
+      text-align: center;
+      margin-top: 50px;
+    }
+
+    main h2 {
+      font-size: 26px;
+      font-weight: 700;
+      margin-bottom: 40px;
+    }
+
+    /* النموذج */
+    form {
+      width: 350px;
+      margin: 0 auto;
+      text-align: right;
+    }
+
+    label {
+      display: block;
+      margin: 15px 0 5px;
+      font-weight: 600;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="date"],
+    input[type="number"] {
+      width: 100%;
+      padding: 10px;
+      border: none;
+      background-color: #a5c3e6;
+      border-radius: 3px;
+      font-size: 14px;
+      color: #333;
+    }
+
+    input::placeholder {
+      color: #f4f4f4;
+    }
+
+    /* خيارات الجنس والتحاليل */
+    .options {
+      display: flex;
+      gap: 15px;
+      align-items: center;
+      margin-top: 8px;
+    }
+
+    .analysis-options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+      margin-top: 8px;
+    }
+
+    .analysis-options label {
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    /* زر الإرسال */
+    .submit-btn {
+      width: 100%;
+      padding: 10px;
+      background-color: #a5c3e6;
+      border: none;
+      color: white;
+      font-weight: 600;
+      border-radius: 3px;
+      cursor: pointer;
+      transition: 0.3s;
+      margin-top: 25px;
+    }
+
+    .submit-btn:hover {
+      background-color: #8ab3e3;
+    }
+  </style>
+</head>
+<body>
+  <header>
+     <!-- الشعار -->
+    <div class="logo">
+      <img src="image/logo.png" alt="Pulse Logo">
+    </div>
+    <!-- زر اللغة -->
+    <div class="lang-dropdown">
+      <button class="lang-btn">اللغة</button>
+      <ul class="lang-list">
+        <li>العربية</li>
+        <li>English</li>
+      </ul>
+    </div>
+
+   
+  </header>
+
+  <main>
+    <h2>تسجيل الدخول</h2>
+
+    <form>
+      <label>اسم المريض</label>
+      <input type="text" placeholder="ادخل اسم المريض">
+
+      <label>الرقم الطبي</label>
+      <input type="text" placeholder="ادخل الرقم الطبي">
+
+      <label>الجنس</label>
+      <div class="options">
+        <label><input type="radio" name="gender" value="ذكر"> ذكر</label>
+        <label><input type="radio" name="gender" value="أنثى"> أنثى</label>
+      </div>
+
+      <label>تاريخ الميلاد</label>
+      <input type="date">
+
+      <label>البريد الإلكتروني</label>
+      <input type="email" placeholder="example@email.com">
+
+      <label>الطول</label>
+      <input type="number" placeholder="ادخل الطول">
+
+      <label>الوزن</label>
+      <input type="number" placeholder="ادخل الوزن">
+
+      <label>فصيلة الدم</label>
+      <input type="text" placeholder="مثل: A+, O- ...">
+
+      <label>نوع التحاليل</label>
+      <div class="analysis-options">
+        <label><input type="radio" name="analysis" value="سكر الدم"> سكر الدم</label>
+        <label><input type="radio" name="analysis" value="الكوليسترول"> الكوليسترول</label>
+        <label><input type="radio" name="analysis" value="وظائف الكلى"> وظائف الكلى</label>
+        <label><input type="radio" name="analysis" value="وظائف الكبد"> وظائف الكبد</label>
+        <label><input type="radio" name="analysis" value="تحليل الدم كامل"> تحليل الدم كامل</label>
+      </div>
+
+      <button type="submit" class="submit-btn" style="margin-bottom: 30px;"><a href="target.html">إرسال البيانات</a> </button>
+    </form>
+  </main>
+</body>
+</html>
